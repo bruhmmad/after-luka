@@ -2,7 +2,6 @@ import os
 import psycopg
 from dotenv import load_dotenv
 import gspread
-import pandas as pd
 
 load_dotenv()
 
@@ -17,7 +16,7 @@ conn = psycopg.connect(
 gc = gspread.service_account(filename="service_account.json")
 sheet = gc.open_by_key("1I89F2YK7Cp0-ZWphdWT2vddllxyxuVEtpDzT3TIvang").sheet1
 
-cur = conn.execute("select * from dashboard_games")
+cur = conn.execute("select * from dashboard_games order by full_name, career_game")
 rows = cur.fetchall()
 header = [col.name for col in cur.description]
 
