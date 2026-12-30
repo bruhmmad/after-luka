@@ -3,3 +3,4 @@
 __pycache__/
 .env
 dashboard_games.csv
+service_account.json
